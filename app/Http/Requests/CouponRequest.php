@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class CouponRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'code' => 'required|string|max:50',
+
+            'discount' => 'required|numeric|min:1',
+
+            'expiry_date' => 'required|date',
+
+            'status' => 'required|boolean',
+        ];
+    }
+}
